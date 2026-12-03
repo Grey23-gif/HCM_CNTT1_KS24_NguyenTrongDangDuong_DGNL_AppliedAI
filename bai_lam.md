@@ -6,15 +6,15 @@ Lớp: K24-CNTT1
 Repository: https://github.com/Grey23-gif/HCM_CNTT1_KS24_NguyenTrongDangDuong_DGNL_AppliedAI
 Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): ChatGPT
 
-## 1. Nhật ký dùng AI (Mục 4.4 – tối thiểu 5 dòng, mỗi dòng đủ 4 cột)
+## 1. Nhật ký dùng AI (Mục 4.4)
 
 | # | Bạn hỏi / giao việc gì cho AI | AI trả lời / sinh ra gì (tóm tắt) | Bạn giữ, sửa hay bỏ – vì sao | Bạn kiểm chứng bằng cách nào (lệnh, test, kết quả) |
 |---|---|---|---|---|
-| 1 | Đọc và phân tích đề bài số 04 | Tổng hợp yêu cầu Intern, Fresher, Junior và các tiêu chí nâng cao | Giữ nội dung phân tích vì bám sát yêu cầu đề bài | Đối chiếu với mục 4 và mục 5 trong đề |
-| 2 | Phân tích source và tìm nguyên nhân lỗi B1, B2, B3 | Xác định các lỗi liên quan đến JobRepository và ApplicationService | Đề xuất giữ cấu trúc source gốc, chỉ sửa phần liên quan | Đối chiếu mã nguồn và đặc tả API |
-| 3 | Hướng dẫn sửa lỗi B1 và B2 | Đề xuất dùng locate kết hợp lower và bổ sung điều kiện OPEN | Dự kiến sử dụng vì đáp ứng yêu cầu lọc chuỗi con và trạng thái | GET /api/jobs?skill=java và GET /api/jobs (chờ kiểm thử) |
-| 4 | Hướng dẫn sửa lỗi B3 | Bổ sung kiểm tra trạng thái CLOSED và trả lỗi JOB_CLOSED | Dự kiến sử dụng vì đúng quy tắc nghiệp vụ | POST /api/jobs/4/applications (chờ kiểm thử) |
-| 5 | | | | |
+| 1 | Yêu cầu AI phân tích đề 04 JobMatch và tìm lỗi trong mã nguồn. | Phát hiện lỗi tìm kiếm không lọc tin OPEN, tìm kiếm kỹ năng chưa đúng và cho phép ứng tuyển vào tin CLOSED. | Giữ hướng sửa vì phù hợp với yêu cầu đề bài. | Đối chiếu mã nguồn JobRepository.java, ApplicationService.java với đề bài. |
+| 2 | Yêu cầu AI triển khai API POST /api/ai/match. | Sinh code gọi LLM, xây dựng prompt, phân tích JSON và kiểm tra dữ liệu đầu ra. | Giữ logic chính, điều chỉnh cấu hình LLM theo môi trường thực tế. | Chạy Gradle, kết quả BUILD SUCCESSFUL và Spring Boot khởi động thành công. |
+| 3 | Yêu cầu AI bổ sung các tính năng nâng cao để đáp ứng mức Junior và Junior+. | Đề xuất cache 10 phút, retry, kiểm tra jobId, hạn chế prompt injection và test bằng LLM giả. | Giữ các giải pháp phù hợp để tăng độ ổn định và bảo mật. | Kiểm tra mã nguồn và build dự án. Chưa xác nhận kết quả từng test tự động. |
+| 4 | Yêu cầu AI tìm nguyên nhân lỗi 503 khi sử dụng Gemini. | Hướng dẫn kiểm tra biến môi trường và gọi trực tiếp API bằng PowerShell. | Sửa cách kiểm tra lỗi và chuyển sang Groq vì Gemini gặp lỗi xác thực API key. | Dùng curl.exe gọi API Gemini, nhận lỗi 400 Invalid Auth key và 401 UNAUTHENTICATED. |
+| 5 | Yêu cầu AI khắc phục lỗi 503 khi chuyển sang Groq. | Ban đầu đề xuất llama-3.3-70b-versatile, sau đó đề xuất openai/gpt-oss-120b. | Bỏ model cũ vì không còn khả dụng, giữ model mới vì hoạt động thành công. | Cập nhật LLM_MODEL, chạy .\gradlew.bat bootRun và kiểm thử POST /api/ai/match bằng Postman, kết quả HTTP 200 OK. |
 
 ## 2. Lỗi đã sửa (Mục 4.1)
 
