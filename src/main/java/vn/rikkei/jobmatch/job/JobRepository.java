@@ -1,6 +1,7 @@
 package vn.rikkei.jobmatch.job;
 
 import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -19,4 +20,6 @@ public interface JobRepository extends JpaRepository<Job, Long> {
             Pageable pageable);
 
     List<Job> findByStatusOrderByIdAsc(String status);
+
+    long countByLevelAndStatus(String level, String status);
 }
